@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>夜半启柜取衾，大凶之兆 —— 民俗禁忌与旧事</title>
+<style>
+  :root{
+    --bg:#0d0b0a;
+    --bg2:#14100e;
+    --ink:#d8cdbb;
+    --ink-dim:#9b8f7d;
+    --blood:#7d1f1a;
+    --blood-bright:#a8302a;
+    --gold:#b08b4f;
+    --line:rgba(176,139,79,.28);
+    --serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--serif);
+    line-height:2.05;
+    font-size:17px;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 全屏颗粒与暗角 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+    background:
+      radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.72) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+  /* 阅读进度 */
+  #progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:99;
+    background:linear-gradient(90deg,var(--blood),var(--gold));box-shadow:0 0 10px var(--blood-bright);}
+
+  /* ============ 封面 ============ */
+  .hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+  .hero-img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;
+    filter:brightness(.42) contrast(1.15) saturate(.75);animation:drift 24s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.1) translateY(-1.5%)}}
+  .hero-veil{position:absolute;inset:0;background:
+      radial-gradient(ellipse at center,transparent 20%,rgba(13,11,10,.75) 85%),
+      linear-gradient(180deg,rgba(13,11,10,.55),transparent 30%,transparent 65%,var(--bg) 100%)}
+  .hero-content{position:relative;z-index:3;padding:0 24px;max-width:860px}
+  .hero .eyebrow{letter-spacing:.6em;font-size:13px;color:var(--gold);margin-bottom:26px;text-indent:.6em}
+  .hero h1{
+    font-size:clamp(34px,6.4vw,74px);line-height:1.35;font-weight:400;letter-spacing:.12em;
+    color:#efe6d5;text-shadow:0 0 22px rgba(168,48,42,.55),0 0 60px rgba(0,0,0,.9);
+    animation:flicker 6s infinite;
+  }
+  .hero h1 .big{color:var(--blood-bright);text-shadow:0 0 30px rgba(168,48,42,.8)}
+  @keyframes flicker{
+    0%,19%,21%,23%,25%,54%,56%,100%{opacity:1}
+    20%,24%,55%{opacity:.82}
+  }
+  .hero .sub{margin-top:26px;font-size:clamp(15px,2.2vw,19px);color:var(--ink-dim);letter-spacing:.28em}
+  .hero .divider{width:1px;height:70px;margin:34px auto 0;background:linear-gradient(var(--gold),transparent);position:relative}
+  .hero .divider::after{content:"◆";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:10px}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;
+    font-size:12px;letter-spacing:.3em;color:var(--ink-dim);animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0);opacity:.5}50%{transform:translate(-50%,8px);opacity:1}}
+
+  /* ============ 正文容器 ============ */
+  .wrap{max-width:760px;margin:0 auto;padding:0 26px}
+  .prologue{padding:100px 0 40px}
+  .prologue .mark{font-size:52px;color:var(--blood);line-height:.6;opacity:.55}
+  .prologue p{font-size:19px;line-height:2.15;color:#e5dac6;text-indent:2em}
+  .prologue .lead::first-letter{font-size:64px;color:var(--blood-bright);float:left;line-height:.9;padding:8px 10px 0 0;text-shadow:0 0 18px rgba(168,48,42,.6)}
+
+  /* 章节 */
+  section.chapter{padding:70px 0 30px}
+  .ch-head{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+  .ch-no{
+    flex:none;width:52px;height:52px;border:1px solid var(--line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:var(--gold);
+    font-size:22px;position:relative;box-shadow:inset 0 0 18px rgba(176,139,79,.08)
+  }
+  .ch-no::before{content:"";position:absolute;inset:4px;border:1px dashed var(--line);border-radius:50%}
+  .ch-title{flex:1}
+  .ch-title h2{font-size:clamp(23px,4vw,31px);font-weight:400;letter-spacing:.08em;color:#f0e6d3}
+  .ch-title .en{font-size:11px;letter-spacing:.34em;color:var(--ink-dim);text-transform:uppercase;margin-top:6px}
+  .ch-rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:22px 0 30px}
+
+  p.body{text-indent:2em;margin:0 0 20px;color:#cfc3ae}
+  p.body strong{color:var(--blood-bright);font-weight:400;border-bottom:1px dotted var(--blood);padding-bottom:1px}
+
+  /* 传闻卡片 */
+  .tale{margin:44px 0;padding-left:26px;border-left:2px solid var(--blood);position:relative}
+  .tale::before{content:"";position:absolute;left:-5px;top:0;width:8px;height:8px;background:var(--blood-bright);transform:rotate(45deg);box-shadow:0 0 10px var(--blood-bright)}
+  .tale h3{font-size:22px;font-weight:400;letter-spacing:.1em;color:#e9dcc4;margin-bottom:4px}
+  .tale .tag{font-size:11px;letter-spacing:.3em;color:var(--gold);margin-bottom:18px}
+
+  /* 配图 */
+  figure{margin:30px 0 34px;position:relative}
+  .frame{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(0,0,0,.8);pointer-events:none}
+  .frame img{width:100%;display:block;filter:brightness(.82) contrast(1.08) saturate(.8);transition:transform 1.2s ease,filter .6s ease}
+  figure:hover .frame img{transform:scale(1.04);filter:brightness(.95) contrast(1.05) saturate(.9)}
+  .frame .corner{position:absolute;width:16px;height:16px;border:1px solid var(--gold);z-index:2;opacity:.7}
+  .corner.tl{top:8px;left:8px;border-right:0;border-bottom:0}
+  .corner.tr{top:8px;right:8px;border-left:0;border-bottom:0}
+  .corner.bl{bottom:8px;left:8px;border-right:0;border-top:0}
+  .corner.br{bottom:8px;right:8px;border-left:0;border-top:0}
+  figcaption{font-size:12px;color:var(--ink-dim);letter-spacing:.14em;text-align:center;margin-top:12px;font-style:italic}
+  figcaption::before,figcaption::after{content:"—";margin:0 10px;color:var(--line)}
+
+  /* 引文/训诫 */
+  .quote{
+    margin:34px 0;padding:26px 30px;background:linear-gradient(135deg,rgba(125,31,26,.12),rgba(20,16,14,.4));
+    border:1px solid var(--line);position:relative;text-align:center
+  }
+  .quote::before{content:"“";position:absolute;top:-14px;left:16px;font-size:64px;color:var(--blood);line-height:1;opacity:.6}
+  .quote p{font-size:18px;color:#e7dbc6;letter-spacing:.05em;line-height:1.9}
+  .quote .who{display:block;margin-top:12px;font-size:12px;color:var(--gold);letter-spacing:.3em}
+
+  /* 警示条 */
+  .omen{
+    margin:40px 0;padding:18px 22px;border:1px solid var(--blood);
+    background:rgba(125,31,26,.08);color:#d9b9a6;font-size:15px;letter-spacing:.06em;text-align:center;
+    box-shadow:inset 0 0 30px rgba(125,31,26,.12)
+  }
+  .omen b{color:var(--blood-bright)}
+
+  /* 理性篇 —— 色调转暖 */
+  .rational section{background:transparent}
+  .rational .ch-no{border-color:rgba(176,139,79,.5)}
+
+  /* 逐条解析 */
+  .reason{margin:26px 0;padding:22px 24px;background:rgba(176,139,79,.04);border-left:2px solid var(--gold)}
+  .reason h4{font-size:17px;color:#e2d2b6;font-weight:400;letter-spacing:.08em;margin-bottom:10px}
+  .reason h4 span{color:var(--gold);margin-right:8px}
+
+  /* 结尾 */
+  .ending{padding:70px 0 110px;text-align:center}
+  .ending .seal{width:62px;height:62px;margin:0 auto 24px;border:2px solid var(--blood);color:var(--blood-bright);
+    display:flex;align-items:center;justify-content:center;font-size:24px;transform:rotate(-6deg);box-shadow:0 0 20px rgba(125,31,26,.25)}
+  .ending p{color:var(--ink-dim);font-size:16px;letter-spacing:.05em;text-indent:0}
+  .ending .final{color:#d9cdb7;font-size:18px;margin-top:16px;line-height:2}
+  .footer{text-align:center;padding:34px 20px 48px;border-top:1px solid var(--line);color:#6f6456;font-size:12px;letter-spacing:.18em}
+
+  /* 入场动画 */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:600px){
+    body{font-size:16px}
+    .wrap{padding:0 20px}
+    .prologue{padding-top:70px}
+    .quote{padding:22px 18px}
+    .tale{padding-left:18px}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- 封面 -->
+<header class="hero">
+  <img class="hero-img" src="images/Chinese_folk_horror_illustrati_2026-12-08T01-27-10.png" alt="夜半开启的古老衣柜">
+  <div class="hero-veil"></div>
+  <div class="hero-content">
+    <div class="eyebrow">民 俗 禁 忌 与 旧 事</div>
+    <h1>夜半启柜取衾<br><span class="big">大凶之兆</span></h1>
+    <div class="sub">柜为财库 · 夜启招殃</div>
+    <div class="divider"></div>
+  </div>
+  <div class="scroll-hint">向 下 阅 读 ▾</div>
+</header>
+
+<main class="wrap">
+
+  <!-- 卷首 -->
+  <div class="prologue reveal">
+    <div class="mark">❖</div>
+    <p class="lead">民间素有"夜不启柜"的古老禁忌，尤忌半夜打开衣柜门取被子。在老一辈的口耳相传中，这并非无稽之谈，而是关乎家宅安宁、人身运势的凶险之举，被视为"大凶之兆"。</p>
+    <p>此说流传千百年，背后既有传统民俗的深层逻辑，亦有诸多令人毛骨悚然的旧事传闻可为佐证。</p>
+  </div>
+
+  <!-- 第一章 -->
+  <section class="chapter reveal">
+    <div class="ch-head">
+      <div class="ch-no">壹</div>
+      <div class="ch-title">
+        <h2>民俗禁忌：柜为财库，夜启招殃</h2>
+        <div class="en">The Taboo · Wardrobe as Treasury</div>
+      </div>
+    </div>
+    <div class="ch-rule"></div>
+
+    <figure>
+      <div class="frame">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <img src="images/Chinese_folk_horror_illustrati_2026-12-08T01-27-11.png" alt="烛火映照下的封闭雕花衣柜">
+      </div>
+      <figcaption>柜中藏衣，亦藏阴湿之气</figcaption>
+    </figure>
+
+    <p class="body">在传统民俗与风水观念中，衣柜绝非寻常家具。柜中存放衣物，"衣"与"依"谐音，象征依靠，故衣柜被视作私人的<strong>"财库"与"聚宝盆"</strong>。柜内长期封闭、不见天日，被认为是阴气、湿气聚集之所。当夜半阳气最弱、阴气最盛之时，敞开的柜门便如同一个缺口，让柜中阴湿之气（民间称为"病气"）逸散入卧房，侵扰熟睡之人。</p>
+
+    <p class="body">民间传说中更有一种<strong>"鬼娃娃"</strong>，为躲避黑白无常的勾魂索，常趁夜间衣柜门未关之时，躲进别人家的衣柜里，藏在大人们悬挂的衣服后面。老辈人告诫：夜深人静时若听见衣柜里发出哔哔啵啵的声响，千万不可打开柜门。此外，在林州等地的"熬年"习俗中，腊月三十夜禁开箱柜，以防"跑财"。可见"夜不启柜"的禁忌，早已深深嵌入民间生活的肌理之中。</p>
+
+    <div class="omen">老辈人言：<b>夜深人静，柜中有声，切勿启门。</b></div>
+  </section>
+
+  <!-- 第二章 -->
+  <section class="chapter reveal">
+    <div class="ch-head">
+      <div class="ch-no">贰</div>
+      <div class="ch-title">
+        <h2>旧事传闻：三则民间异闻</h2>
+        <div class="en">Three Eerie Tales</div>
+      </div>
+    </div>
+    <div class="ch-rule"></div>
+
+    <!-- 传闻一 -->
+    <div class="tale">
+      <h3>员外启柜，百蝠扑面</h3>
+      <div class="tag">传 闻 之 一</div>
+      <figure>
+        <div class="frame">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <img src="images/Chinese_folk_horror_illustrati_2026-12-08T01-27-13.png" alt="柜门开启，黑蝠扑面">
+        </div>
+        <figcaption>柜门刚开一缝，黑风卷出百蝠</figcaption>
+      </figure>
+      <p class="body">相传古时有位张员外，为防冬日大雪封山，将银票与棉衣锁入一具结实柜中。酒宴当众，他得意地当着众乡绅的面开锁启柜。谁知柜门刚开一条缝，一阵黑风卷出，上百只黑蝙蝠张翅直扑人脸，带着常年不见天日的霉味瞬间布满全屋。张员外离得最近，一只蝙蝠擦着他的眼皮飞过，他瞪圆双眼、喉头作响，直挺挺倒地不省人事。众人慌乱中挪开柜子，才发现柜后根本不是墙，而是一个通往后山荒坡的黑森森洞口，洞中堆着的竟是失踪者的银簪、拨浪鼓与长命锁。此柜一开，不但惊破了员外的体面，更牵出一桩陈年悬案。</p>
+    </div>
+
+    <!-- 传闻二 -->
+    <div class="tale">
+      <h3>王木匠的榫卯怪柜</h3>
+      <div class="tag">传 闻 之 二</div>
+      <figure>
+        <div class="frame">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <img src="images/Chinese_folk_horror_illustrati_2026-12-08T01-27-59.png" alt="无钉榫卯的双开门木柜自行打开">
+        </div>
+        <figcaption>锁扣扣紧，柜门却自行洞开</figcaption>
+      </figure>
+      <p class="body">某地有位手艺名扬数十里的王木匠，六十岁那年给自己打了一口双开门木柜，没用一颗钉子，全为榫卯结构，严丝合缝，推之不动。可怪事发生了：锁扣明明扣紧，柜门却自行打开。他拉开门往里一看，里面空空如也，旧衣裳与族谱全都不翼而飞。待到天亮再开，衣裳族谱又整整齐齐叠在里头，仿佛从未动过。他伸手去摸那件旧褂子，指尖骤然一凉，如触井水泡过之物，布料却是干的。其母低声道出原委：他爹生前最看重此柜，临终留下"别动"的遗言。此后这口柜子便再无人敢擅开。</p>
+    </div>
+
+    <!-- 传闻三 -->
+    <div class="tale">
+      <h3>湘西老宅的"冥嫁衣"</h3>
+      <div class="tag">传 闻 之 三</div>
+      <figure>
+        <div class="frame">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <img src="images/Chinese_folk_horror_illustrati_2026-12-08T01-27-51.png" alt="湘西老宅中自行开启的衣柜与红色嫁衣">
+        </div>
+        <figcaption>红腰带拖地，一路爬向床边</figcaption>
+      </figure>
+      <p class="body">湘西有户老宅，半夜常闻衣柜"嘎吱嘎吱"自行开启，接着是窸窸窣窣穿衣服的声响，一条红腰带拖在地上沙沙作响，一路拖到床边，冰凉地爬上人的脖子。奶奶一声爆喝"人鬼殊途，莫害自家人"，砸碎镜子、抛入沱江，才驱散黑烟。原来柜中藏着姑婆的嫁衣，苦等一世、执念不散。</p>
+
+      <div class="quote">
+        <p>人别乱翻旧账，鬼别乱翻旧衣。<br>翻多了，就把自个儿翻进去了。</p>
+        <span class="who">— 老辈人的训诫 —</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三章 -->
+  <section class="chapter rational reveal">
+    <div class="ch-head">
+      <div class="ch-no">叁</div>
+      <div class="ch-title">
+        <h2>拨开迷雾：禁忌背后的生活智慧</h2>
+        <div class="en">Beyond the Mist · Hidden Wisdom</div>
+      </div>
+    </div>
+    <div class="ch-rule"></div>
+
+    <figure>
+      <div class="frame">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <img src="images/Atmospheric_illustration__myst_2026-12-08T01-27-54.png" alt="晨光中安静的衣柜">
+      </div>
+      <figcaption>晨光之下，怪事不过寻常物理</figcaption>
+    </figure>
+
+    <p class="body">上述传闻虽令人悚然，但细细考究便可发现，所谓"大凶之兆"，实则包裹着古人对生活安全的朴素认知。</p>
+
+    <div class="reason">
+      <h4><span>①</span>从健康角度看</h4>
+      <p class="body" style="text-indent:0;margin:0">柜中衣物长期存放会吸附灰尘、皮屑，甚至滋生螨虫，半夜开柜取被，这些污染物便随空气扩散，被人吸入呼吸道，或爬至床上影响皮肤。中医所谓"虚邪贼风，避之有时"，正是提醒夜间不宜大开门窗柜门，以免不正之风趁熟睡时侵扰人体。</p>
+    </div>
+
+    <div class="reason">
+      <h4><span>②</span>从居家安全看</h4>
+      <p class="body" style="text-indent:0;margin:0">半夜起夜时视线昏暗，敞开的柜门突出在过道边，极易撞伤额头、肩膀；柜中堆满的棉被衣物皆为易燃物，若遇插座老化等微小火星，敞开的柜门会让火势迅速蔓延。从心理学看，敞开的柜子如同一个黑洞，人在黑暗中面对空洞空间会本能地紧张不安，潜意识持续接收杂乱信号，难以进入深度睡眠。</p>
+    </div>
+
+    <p class="body">正如那则深山老屋夜半异响的故事——百年木柜频频发出开合声响，全村人惶恐不安，最终发现不过是合页老化、木料形变所致。世间诸多看似离奇的怪事，拨开迷雾之后，往往藏着最寻常的物理原因。</p>
+  </section>
+
+  <!-- 结尾 -->
+  <div class="ending reveal">
+    <div class="seal">忌</div>
+    <p>夜不启柜，忌在寅时。</p>
+    <p class="final">恐惧源于未知，智慧藏在禁忌之中。<br>信则有，不信则无——<br>然夜半取被，仍以小心为上。</p>
+  </div>
+
+</main>
+
+<div class="footer">民 俗 禁 忌 与 旧 事 · 夜 半 启 柜 取 衾</div>
+
+<script>
+  // 阅读进度
+  const bar=document.getElementById('progress');
+  function onScroll(){
+    const h=document.documentElement;
+    const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    bar.style.width=(p*100)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // 渐显
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
